@@ -10,6 +10,7 @@
 
 namespace Behat\Behat\Output\Node\Printer\Pretty;
 
+use Behat\Behat\Definition\Definition;
 use Behat\Behat\Output\Node\Printer\Helper\WidthCalculator;
 use Behat\Behat\Tester\Result\DefinedStepResult;
 use Behat\Behat\Tester\Result\StepResult;
@@ -73,7 +74,7 @@ final class PrettyPathPrinter
     ): void {
         $printer = $formatter->getOutputPrinter();
 
-        if (!$result instanceof DefinedStepResult || !$result->getStepDefinition() || !$formatter->getParameter('paths')) {
+        if (!$result instanceof DefinedStepResult || !$result->getStepDefinition() instanceof Definition || !$formatter->getParameter('paths')) {
             $printer->writeln();
 
             return;
