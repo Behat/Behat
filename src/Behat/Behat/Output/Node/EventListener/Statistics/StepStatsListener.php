@@ -170,7 +170,7 @@ final class StepStatsListener implements EventListener
     {
         $path = sprintf('%s:%d', $this->currentFeaturePath, $event->getStep()->getLine());
 
-        if ($exception && $exception instanceof PendingException) {
+        if ($exception instanceof PendingException) {
             $testResult = $event->getTestResult();
             assert($testResult instanceof DefinedStepResult);
             $path = $testResult->getStepDefinition()->getPath();
