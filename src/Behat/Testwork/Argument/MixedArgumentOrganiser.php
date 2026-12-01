@@ -291,9 +291,9 @@ final class MixedArgumentOrganiser implements ArgumentOrganiser
 
             $typeString = $type->getName();
 
-            if ($typeString == 'self') {
+            if ($typeString === 'self') {
                 $typeString = $parameter->getDeclaringClass();
-            } elseif ($typeString == 'parent') {
+            } elseif ($typeString === 'parent') {
                 $typeString = $parameter->getDeclaringClass()->getParentClass();
             }
 

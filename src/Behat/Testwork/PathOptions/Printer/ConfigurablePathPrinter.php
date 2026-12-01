@@ -98,9 +98,7 @@ final class ConfigurablePathPrinter
             }
 
             // If no line number is present, use empty string
-            if ($line === null) {
-                $line = '';
-            }
+            $line ??= '';
 
             // Replace placeholders in the editor URL
             $editorUrl = str_replace(

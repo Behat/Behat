@@ -57,7 +57,7 @@ final class HookRepository
                     return false;
                 }
 
-                return !($hook instanceof FilterableHook && !$hook->filterMatches($scope));
+                return !$hook instanceof FilterableHook || $hook->filterMatches($scope);
             }
         );
     }

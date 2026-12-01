@@ -36,4 +36,3 @@ Feature: Step Definitions Override Attributes
       1 scenario (1 passed)
       2 steps (2 passed)
       """
-

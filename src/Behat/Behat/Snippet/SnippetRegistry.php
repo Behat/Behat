@@ -116,9 +116,7 @@ final class SnippetRegistry implements SnippetRepository
                 continue;
             }
 
-            if (!isset($snippetsSet[$snippet->getHash()])) {
-                $snippetsSet[$snippet->getHash()] = [];
-            }
+            $snippetsSet[$snippet->getHash()] ??= [];
 
             $snippetsSet[$snippet->getHash()][] = $snippet;
             unset($this->undefinedSteps[$i]);

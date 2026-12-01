@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Behat Testwork.
  * (c) Konstantin Kudryashov <ever.zet@gmail.com>
@@ -41,7 +43,7 @@ final class DeprecationController implements Controller, EventSubscriberInterfac
     public static function getSubscribedEvents(): array
     {
         return [
-            ExerciseCompleted::AFTER => ['onAfterExercise', -100],
+            ExerciseCompleted::AFTER => ['onAfterExercise', -1000],
         ];
     }
 
