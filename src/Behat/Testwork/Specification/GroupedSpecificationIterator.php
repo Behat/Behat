@@ -100,7 +100,6 @@ final class GroupedSpecificationIterator implements SpecificationIterator
         return isset($this->iterators[$this->position]) && $this->iterators[$this->position]->valid();
     }
 
-    #[ReturnTypeWillChange]
     public function current(): mixed
     {
         return $this->iterators[$this->position]->current();
