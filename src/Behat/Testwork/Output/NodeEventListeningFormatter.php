@@ -55,9 +55,7 @@ final class NodeEventListeningFormatter implements Formatter
      */
     public function listenEvent(Event $event, $eventName = null): void
     {
-        if (null === $eventName) {
-            $eventName = method_exists($event, 'getName') ? $event->getName() : $event::class;
-        }
+        $eventName ??= method_exists($event, 'getName') ? $event->getName() : $event::class;
 
         $this->listener->listenEvent($this, $event, $eventName);
     }

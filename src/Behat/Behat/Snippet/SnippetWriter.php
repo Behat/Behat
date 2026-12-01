@@ -83,9 +83,7 @@ final class SnippetWriter
             $suiteName = $undefinedStep->getEnvironment()->getSuite()->getName();
             $step = $undefinedStep->getStep();
 
-            if (!isset($printableSteps[$suiteName])) {
-                $printableSteps[$suiteName] = [];
-            }
+            $printableSteps[$suiteName] ??= [];
 
             $printableSteps[$suiteName][$step->getText()] = $step;
         }

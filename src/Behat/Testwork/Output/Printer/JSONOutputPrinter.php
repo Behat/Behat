@@ -145,9 +145,7 @@ final class JSONOutputPrinter extends StreamOutputPrinter
     public function addSuiteChild(string $nodeName, array $nodeAttributes = []): void
     {
         $childNode = [];
-        if (!isset($this->currentSuite[$nodeName])) {
-            $this->currentSuite[$nodeName] = [];
-        }
+        $this->currentSuite[$nodeName] ??= [];
         $this->currentSuite[$nodeName][] = &$childNode;
         $this->addAttributesToNode($childNode, $nodeAttributes);
     }
@@ -158,9 +156,7 @@ final class JSONOutputPrinter extends StreamOutputPrinter
     public function addFeatureChild(string $nodeName, array $nodeAttributes = []): void
     {
         $childNode = [];
-        if (!isset($this->currentFeature[$nodeName])) {
-            $this->currentFeature[$nodeName] = [];
-        }
+        $this->currentFeature[$nodeName] ??= [];
         $this->currentFeature[$nodeName][] = &$childNode;
         $this->addAttributesToNode($childNode, $nodeAttributes);
     }
@@ -171,9 +167,7 @@ final class JSONOutputPrinter extends StreamOutputPrinter
     public function addScenarioChild(string $nodeName, array $nodeAttributes = []): void
     {
         $childNode = [];
-        if (!isset($this->currentScenario[$nodeName])) {
-            $this->currentScenario[$nodeName] = [];
-        }
+        $this->currentScenario[$nodeName] ??= [];
         $this->currentScenario[$nodeName][] = &$childNode;
         $this->addAttributesToNode($childNode, $nodeAttributes);
     }

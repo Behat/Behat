@@ -197,9 +197,7 @@ final class Profile implements ConfigConverterInterface
                     $expr
                 );
             } else {
-                if ($formatterSettings === null) {
-                    $formatterSettings = true;
-                }
+                $formatterSettings ??= true;
                 if (isset($formatterSettings[ShowOutputOption::OPTION_NAME])) {
                     $formatterSettings[ShowOutputOption::PARAMETER_NAME] =
                         ShowOutputOption::from($formatterSettings[ShowOutputOption::OPTION_NAME]);

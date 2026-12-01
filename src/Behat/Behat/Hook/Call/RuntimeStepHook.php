@@ -57,6 +57,6 @@ abstract class RuntimeStepHook extends RuntimeFilterableHook
             return 1 === preg_match($filterString, $step->getText());
         }
 
-        return false !== mb_strpos($step->getText(), $filterString, 0, 'utf8');
+        return str_contains($step->getText(), $filterString);
     }
 }

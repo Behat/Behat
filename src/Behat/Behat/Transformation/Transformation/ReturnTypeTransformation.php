@@ -110,7 +110,7 @@ final class ReturnTypeTransformation extends RuntimeCallee implements Stringable
         $type = $reflection->getReturnType();
 
         // Skip ReflectionUnionType as they can't be relied on for a transform
-        if (null === $type || !($type instanceof ReflectionNamedType) || $type->isBuiltin()) {
+        if (!($type instanceof ReflectionNamedType) || $type->isBuiltin()) {
             return null;
         }
 

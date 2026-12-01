@@ -51,7 +51,8 @@ class FilesystemOutputFactory extends OutputFactory
                 'Directory expected for the `output_path` option, but a filename was given.',
                 $this->getOutputPath()
             );
-        } elseif (!is_dir($this->getOutputPath())) {
+        }
+        if (!is_dir($this->getOutputPath())) {
             mkdir($this->getOutputPath(), 0777, true);
         }
 

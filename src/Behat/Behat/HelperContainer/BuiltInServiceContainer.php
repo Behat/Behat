@@ -81,9 +81,7 @@ final class BuiltInServiceContainer implements PsrContainerInterface
     {
         $schema = $this->schema[$id];
 
-        if (null === $schema) {
-            $schema = ['class' => $id];
-        }
+        $schema ??= ['class' => $id];
 
         if (is_string($schema)) {
             $schema = ['class' => $schema];
@@ -100,9 +98,7 @@ final class BuiltInServiceContainer implements PsrContainerInterface
      */
     private function getAndValidateClass(string $id, array $schema): string
     {
-        if (!isset($schema['class'])) {
-            $schema['class'] = $id;
-        }
+        $schema['class'] ??= $id;
 
         return $schema['class'];
     }
