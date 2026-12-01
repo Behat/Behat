@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Behat Testwork.
  * (c) Konstantin Kudryashov <ever.zet@gmail.com>
@@ -57,7 +59,7 @@ final class HookRepository
                     return false;
                 }
 
-                return !($hook instanceof FilterableHook && !$hook->filterMatches($scope));
+                return !$hook instanceof FilterableHook || $hook->filterMatches($scope);
             }
         );
     }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Behat.
  * (c) Konstantin Kudryashov <ever.zet@gmail.com>
@@ -14,6 +16,7 @@ use Behat\Behat\Context\Argument\ArgumentResolver;
 use Behat\Behat\HelperContainer\ArgumentAutowirer;
 use Psr\Container\ContainerInterface;
 use ReflectionClass;
+use ReflectionMethod;
 
 /**
  * Resolves arguments that weren't resolved before by autowiring.
@@ -36,7 +39,8 @@ final class AutowiringResolver implements ArgumentResolver
 
     public function resolveArguments(ReflectionClass $classReflection, array $arguments): array
     {
-        if ($constructor = $classReflection->getConstructor()) {
+        $constructor = $classReflection->getConstructor();
+        if ($constructor instanceof ReflectionMethod) {
             return $this->autowirer->autowireArguments($constructor, $arguments);
         }
 

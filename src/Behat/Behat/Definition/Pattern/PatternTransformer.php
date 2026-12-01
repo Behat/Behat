@@ -63,9 +63,7 @@ final class PatternTransformer
      */
     public function transformPatternToRegex(string $pattern): string
     {
-        if (!isset($this->patternToRegexpCache[$pattern])) {
-            $this->patternToRegexpCache[$pattern] = $this->transformPatternToRegexWithSupportedPolicy($pattern);
-        }
+        $this->patternToRegexpCache[$pattern] ??= $this->transformPatternToRegexWithSupportedPolicy($pattern);
 
         return $this->patternToRegexpCache[$pattern];
     }

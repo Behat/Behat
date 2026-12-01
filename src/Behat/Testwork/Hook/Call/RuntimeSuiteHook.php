@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Behat Testwork.
  * (c) Konstantin Kudryashov <ever.zet@gmail.com>
@@ -59,6 +61,6 @@ abstract class RuntimeSuiteHook extends RuntimeFilterableHook
             return 1 === preg_match($filterString, $suite->getName());
         }
 
-        return false !== mb_strpos($suite->getName(), $filterString, 0, 'utf8');
+        return str_contains($suite->getName(), $filterString);
     }
 }

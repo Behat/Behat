@@ -61,7 +61,7 @@ final class ConsoleDefinitionInformationPrinter extends ConsoleDefinitionPrinter
             }
             $pattern = $definition->getPattern();
 
-            if (null !== $search && false === mb_strpos($pattern, $search, 0, 'utf8')) {
+            if (null !== $search && !str_contains($pattern, $search)) {
                 continue;
             }
 

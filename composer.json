@@ -32,9 +32,9 @@
     "require-dev": {
         "opis/json-schema": "^2.5",
         "php-cs-fixer/shim": "^3.89",
-        "phpstan/phpstan": "2.1.46",
+        "phpstan/phpstan": "2.3.7",
         "phpunit/phpunit": "^11.5",
-        "rector/rector": "2.3.9",
+        "rector/rector": "2.9.2",
         "sebastian/diff": "^6.0",
         "symfony/filesystem": "^5.4 || ^6.4 || ^7.0 || ^8.0",
         "symfony/polyfill-php84": "^1.31",
