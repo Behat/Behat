@@ -81,11 +81,11 @@ final class ArgumentAutowirer
 
         try {
             $typeString = $type->getName();
-            if ($typeString == 'self') {
+            if ($typeString === 'self') {
                 return $parameter->getDeclaringClass()->getName();
             }
 
-            if ($typeString == 'parent') {
+            if ($typeString === 'parent') {
                 return $parameter->getDeclaringClass()->getParentClass()->getName();
             }
 
