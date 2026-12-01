@@ -11,7 +11,6 @@
 namespace Behat\Testwork\Specification;
 
 use Behat\Testwork\Suite\Suite;
-use ReturnTypeWillChange;
 
 /**
  * Iterates over specification iterators grouped by their suite.
