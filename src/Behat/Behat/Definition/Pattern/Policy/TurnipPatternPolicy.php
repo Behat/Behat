@@ -79,9 +79,7 @@ final class TurnipPatternPolicy implements PatternPolicy
 
     public function transformPatternToRegex($pattern): string
     {
-        if (!isset($this->regexCache[$pattern])) {
-            $this->regexCache[$pattern] = $this->createTransformedRegex($pattern);
-        }
+        $this->regexCache[$pattern] ??= $this->createTransformedRegex($pattern);
 
         return $this->regexCache[$pattern];
     }
