@@ -11,7 +11,6 @@
 namespace Behat\Testwork\Specification;
 
 use Behat\Testwork\Suite\Suite;
-use ReturnTypeWillChange;
 
 /**
  * Iterates over specification iterators grouped by their suite.
@@ -100,8 +99,7 @@ final class GroupedSpecificationIterator implements SpecificationIterator
         return isset($this->iterators[$this->position]) && $this->iterators[$this->position]->valid();
     }
 
-    #[ReturnTypeWillChange]
-    public function current()
+    public function current(): mixed
     {
         return $this->iterators[$this->position]->current();
     }
