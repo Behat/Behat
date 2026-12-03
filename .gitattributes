@@ -11,5 +11,7 @@ behat.dist.php export-ignore
 box.json export-ignore
 CONTRIBUTING.md export-ignore
 phpstan.dist.neon export-ignore
+phpstan-deprecations.neon export-ignore
+phpstan-deprecations-baseline.neon export-ignore
 phpunit.xml.dist export-ignore
 rector.php export-ignore

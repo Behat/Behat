@@ -12,6 +12,7 @@
 - use `composer behat-progress` for concise output.
 - `composer phpunit` checks unit tests;
 - `composer phpstan` runs static analysis.
+- `composer phpstan-deprecations` reports usages of deprecated code (separate CI job); 3.x BC usages are ignored in `phpstan-deprecations.neon`, the rest is in `phpstan-deprecations-baseline.neon`.
 - `composer cs` performs a dry-run style check, while `composer cs-fix` applies formatting.
 - `composer rector` and `composer rector-fix` help with automated refactors.
 - Use `composer all-tests` before submitting to run the full validation pipeline.

@@ -1,0 +1,60 @@
+# Reports usages of deprecated code, in a separate CI job so that a new deprecation in a dependency
+# does not hide whether a change passes the main analysis. Run with:
+#   ./vendor/bin/phpstan --configuration=phpstan-deprecations.neon
+includes:
+    - phpstan.dist.neon
+    - vendor/phpstan/phpstan-deprecation-rules/rules.neon
+    - phpstan-deprecations-baseline.neon
+
+parameters:
+    ignoreErrors:
+        # Deprecations that 3.x must keep using for backward compatibility, until 4.0.
+        # Usages that should be fixable within 3.x go to the baseline instead.
+        -
+            # Argument resolver factories written against the pre-3.4 interface are still supported
+            message: '#deprecated (interface|class) Behat\\Behat\\Context\\Argument\\SuiteScopedResolverFactory(Adapter)?:#'
+        -
+            # Interface-based snippet identification is still honoured alongside --snippets-for and --snippet-type
+            message: '#deprecated class Behat\\Behat\\Context\\Snippet\\Generator\\ContextInterfaceBased(Context|Pattern)Identifier:#'
+            identifier: new.deprecatedClass
+        -
+            # Scenario and background events still implement the shared interface for listeners typed against it
+            message: '#deprecated interface Behat\\Behat\\EventDispatcher\\Event\\ScenarioLikeTested:#'
+            paths:
+                - src/Behat/Behat/EventDispatcher/Event/BackgroundTested.php
+                - src/Behat/Behat/EventDispatcher/Event/ScenarioTested.php
+        -
+            # Custom ScenarioLikeTested implementations are still supported, and these listeners
+            # trigger a runtime deprecation when they receive one
+            message: '#deprecated interface Behat\\Behat\\EventDispatcher\\Event\\ScenarioLikeTested:#'
+            paths:
+                - src/Behat/Behat/Output/Node/EventListener/AST/ScenarioNodeListener.php
+                - src/Behat/Behat/Output/Node/EventListener/AST/StepListener.php
+        -
+            # Switching to getExampleTables() changes the pretty output, which 3.x keeps stable (fixed in 4.0 by #1866)
+            identifier: method.deprecated
+            message: '#^Call to deprecated method getExampleTable\(\) of class Behat\\Gherkin\\Node\\OutlineNode:#'
+            paths:
+                - src/Behat/Behat/Output/Node/Printer/Pretty/PrettyExampleRowPrinter.php
+                - src/Behat/Behat/Output/Node/Printer/Pretty/PrettyOutlinePrinter.php
+                - src/Behat/Behat/Output/Node/Printer/Pretty/PrettyOutlineTablePrinter.php
+        -
+            # The class still implements, and chains to, its own deprecated getPattern()
+            identifier: method.deprecated
+            message: '#^Call to deprecated method getPattern\(\) of class Behat\\Behat\\Transformation\\Transformation\\TokenNameAndReturnTypeTransformation:#'
+            path: src/Behat/Behat/Transformation/Transformation/TokenNameAndReturnTypeTransformation.php
+        -
+            # StepStat is still accepted from third-party statistics and printed by the legacy path
+            messages:
+                - '#deprecated class Behat\\Behat\\Output\\Statistics\\StepStat:#'
+                - '#^Call to deprecated method printStat\(\) of class Behat\\Behat\\Output\\Node\\Printer\\ListPrinter:#'
+        -
+            # Kept so that extensions overriding this method keep being called
+            message: '#^Call to deprecated method loadTickingStepTester\(\)#'
+            path: src/Behat/Behat/EventDispatcher/ServiceContainer/EventDispatcherExtension.php
+        -
+            # E_STRICT is still a valid error level on PHP 8.2 and 8.3, and only deprecated from PHP 8.4
+            identifier: constant.deprecated
+            message: '#^Use of constant E_STRICT is deprecated\.$#'
+            path: src/Behat/Testwork/Call/Exception/CallErrorException.php
+            reportUnmatched: false
