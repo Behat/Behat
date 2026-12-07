@@ -76,16 +76,18 @@ final class ArgumentAutowirer
 
     private function getClassFromParameter(ReflectionParameter $parameter): ?string
     {
-        if (!($type = $parameter->getType()) || !($type instanceof ReflectionNamedType)) {
+        $type = $parameter->getType();
+        if (!$type instanceof ReflectionNamedType) {
             return null;
         }
 
         try {
             $typeString = $type->getName();
-
-            if ($typeString == 'self') {
+            if ($typeString === 'self') {
                 return $parameter->getDeclaringClass()->getName();
-            } elseif ($typeString == 'parent') {
+            }
+
+            if ($typeString === 'parent') {
                 return $parameter->getDeclaringClass()->getParentClass()->getName();
             }
 

@@ -77,7 +77,7 @@ final class BeforeStepTeardown extends StepTested implements BeforeTeardown
      */
     private function resultHasException(): bool
     {
-        return $this->result instanceof ExceptionResult && $this->result->getException();
+        return $this->result instanceof ExceptionResult && $this->result->hasException();
     }
 
     /**

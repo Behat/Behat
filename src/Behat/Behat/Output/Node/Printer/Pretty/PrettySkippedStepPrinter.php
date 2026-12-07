@@ -10,6 +10,7 @@
 
 namespace Behat\Behat\Output\Node\Printer\Pretty;
 
+use Behat\Behat\Definition\Definition;
 use Behat\Behat\Output\Node\Printer\Helper\ResultToStringConverter;
 use Behat\Behat\Output\Node\Printer\Helper\StepTextPainter;
 use Behat\Behat\Output\Node\Printer\StepPrinter;
@@ -65,7 +66,7 @@ final class PrettySkippedStepPrinter implements StepPrinter
     {
         $style = $this->resultConverter->convertResultCodeToString(TestResult::SKIPPED);
 
-        if ($result instanceof DefinedStepResult && $result->getStepDefinition()) {
+        if ($result instanceof DefinedStepResult && $result->getStepDefinition() instanceof Definition) {
             $definition = $result->getStepDefinition();
             // We render the full text, but should only paint the step text - the keyword should not be modified.
             // It's theoretically possible (e.g. in languages with logograms) that the keyword contains the step text

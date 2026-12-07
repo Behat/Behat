@@ -68,7 +68,7 @@ final class StrictRegex
      */
     private static function callWithErrorCapture(callable $callable): mixed
     {
-        set_error_handler(fn ($level, $msg) => throw new RegexException($msg, $level));
+        set_error_handler(fn ($level, $msg): never => throw new RegexException($msg, $level));
         try {
             return $callable();
         } finally {

@@ -135,7 +135,7 @@ final class StrictRegexTest extends TestCase
             'replacement with params' => [
                 [
                     '/[a-z]/',
-                    fn (array $matches) => strtoupper((string) $matches[0]),
+                    fn (array $matches): string => strtoupper((string) $matches[0]),
                     'Abcdef',
                 ],
                 'ABCDEF',
@@ -166,7 +166,7 @@ final class StrictRegexTest extends TestCase
             'invalid regex pattern' => [
                 [
                     '/broken',
-                    fn () => throw new BadMethodCallException('Not expected to be called'),
+                    fn (): never => throw new BadMethodCallException('Not expected to be called'),
                     'anything',
                 ],
                 RegexException::class,
@@ -175,7 +175,7 @@ final class StrictRegexTest extends TestCase
             'excessive backtracking' => [
                 [
                     '/(x+x+)+y/',
-                    fn () => throw new BadMethodCallException('Not expected to be called'),
+                    fn (): never => throw new BadMethodCallException('Not expected to be called'),
                     'xxxxxxxxxxxxy',
                 ],
                 RegexException::class,

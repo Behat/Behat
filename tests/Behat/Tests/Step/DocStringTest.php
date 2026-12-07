@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Behat\Tests\Step;
 
 use Behat\Gherkin\Node\PyStringNode;

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Behat\Testwork\ServiceContainer;
 
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
