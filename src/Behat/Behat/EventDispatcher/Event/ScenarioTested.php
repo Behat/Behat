@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Behat\Behat\EventDispatcher\Event;
 
+use Behat\Gherkin\Node\FeatureNode;
 use Behat\Testwork\EventDispatcher\Event\LifecycleEvent;
 
 /**
@@ -27,6 +28,13 @@ abstract class ScenarioTested extends LifecycleEvent implements ScenarioLikeTest
     public const AFTER_SETUP = 'tester.scenario_tested.after_setup';
     public const BEFORE_TEARDOWN = 'tester.scenario_tested.before_teardown';
     public const AFTER = 'tester.scenario_tested.after';
+
+    /**
+     * Returns feature node.
+     *
+     * @return FeatureNode
+     */
+    abstract public function getFeature();
 
     final public function getNode()
     {

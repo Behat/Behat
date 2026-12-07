@@ -1,0 +1,93 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '''
+				#^Call to deprecated method getScenarios\(\) of class Behat\\Gherkin\\Node\\FeatureNode\:
+				use getExecutableChildren\(\) for first\-class handling of Rule nodes$#
+			'''
+			identifier: method.deprecated
+			count: 1
+			path: src/Behat/Behat/Gherkin/Filter/TagExpressionFilter.php
+
+		-
+			message: '''
+				#^Call to deprecated method isScenarioMatch\(\) of class Behat\\Gherkin\\Filter\\NameFilter\:
+				see FilterInterface for further information$#
+			'''
+			identifier: method.deprecated
+			count: 1
+			path: src/Behat/Behat/Hook/Call/RuntimeScenarioHook.php
+
+		-
+			message: '''
+				#^Call to deprecated method getTitle\(\) of class Behat\\Gherkin\\Node\\ExampleNode\:
+				you should normally not depend on the original row text, but if you really do, please switch
+				            to \{@see self\:\:getExampleText\(\)\} as this method will be removed in the next major version$#
+			'''
+			identifier: method.deprecated
+			count: 1
+			path: src/Behat/Behat/Output/Node/Printer/Helper/WidthCalculator.php
+
+		-
+			message: '''
+				#^Call to deprecated method getTitle\(\) of class Behat\\Gherkin\\Node\\ExampleNode\:
+				you should normally not depend on the original row text, but if you really do, please switch
+				            to \{@see self\:\:getExampleText\(\)\} as this method will be removed in the next major version$#
+			'''
+			identifier: method.deprecated
+			count: 1
+			path: src/Behat/Behat/Output/Node/Printer/Pretty/PrettyExamplePrinter.php
+
+		-
+			message: '''
+				#^Call to deprecated method getScenarios\(\) of class Behat\\Gherkin\\Node\\FeatureNode\:
+				use getExecutableChildren\(\) for first\-class handling of Rule nodes$#
+			'''
+			identifier: method.deprecated
+			count: 1
+			path: src/Behat/Behat/Tester/Runtime/RuntimeFeatureTester.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant VERBOSITY_NORMAL of interface Behat\\Testwork\\Output\\Printer\\OutputPrinter\:
+				since 3\.1, to be removed in 4\.0$#
+			'''
+			identifier: classConstant.deprecated
+			count: 1
+			path: src/Behat/Testwork/Exception/ExceptionPresenter.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant VERBOSITY_DEBUG of interface Behat\\Testwork\\Output\\Printer\\OutputPrinter\:
+				since 3\.1, to be removed in 4\.0$#
+			'''
+			identifier: classConstant.deprecated
+			count: 1
+			path: src/Behat/Testwork/Exception/ServiceContainer/ExceptionExtension.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant VERBOSITY_NORMAL of interface Behat\\Testwork\\Output\\Printer\\OutputPrinter\:
+				since 3\.1, to be removed in 4\.0$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Behat/Testwork/Exception/ServiceContainer/ExceptionExtension.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant VERBOSITY_VERBOSE of interface Behat\\Testwork\\Output\\Printer\\OutputPrinter\:
+				since 3\.1, to be removed in 4\.0$#
+			'''
+			identifier: classConstant.deprecated
+			count: 1
+			path: src/Behat/Testwork/Exception/ServiceContainer/ExceptionExtension.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant VERBOSITY_VERY_VERBOSE of interface Behat\\Testwork\\Output\\Printer\\OutputPrinter\:
+				since 3\.1, to be removed in 4\.0$#
+			'''
+			identifier: classConstant.deprecated
+			count: 1
+			path: src/Behat/Testwork/Exception/ServiceContainer/ExceptionExtension.php
