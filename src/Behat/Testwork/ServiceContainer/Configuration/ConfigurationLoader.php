@@ -106,7 +106,10 @@ final class ConfigurationLoader
         if ($this->configurationPath) {
             $this->debugInformation['configuration_file_path'] = $this->configurationPath;
 
-            foreach ($this->loadFileConfiguration($this->configurationPath, $profile) as $config) {
+            [$defaultConfigs, $profileConfigs] = $this->loadFileConfiguration($this->configurationPath, $profile);
+
+            // all `default` profile configs are merged before the configs of the requested profile
+            foreach (array_merge($defaultConfigs, $profileConfigs) as $config) {
                 $configs[] = $config;
             }
         }
@@ -174,6 +177,8 @@ final class ConfigurationLoader
      * @param string $configPath Config file path
      * @param string $profile    Profile name
      *
+     * @return array{list<mixed>, list<mixed>} The `default` profile configs and the requested profile configs
+     *
      * @throws ConfigurationLoadingException If config file is not found
      *
      * @phpstan-impure
@@ -220,27 +225,34 @@ final class ConfigurationLoader
     /**
      * Loads configs for provided config and profile.
      *
+     * The `default` profile configs are returned separately from the requested profile configs, so that
+     * they can all be merged first. In both lists, imported configs come before the configs of the
+     * importing file, so that the importing file overrides them.
+     *
      * @param string $profile
+     *
+     * @return array{list<mixed>, list<mixed>} The `default` profile configs and the requested profile configs
      */
     private function loadConfigs(string $basePath, array $config, $profile): array
     {
-        $configs = [];
+        $defaultConfigs = [];
+        $profileConfigs = [];
 
         $profile = $this->getProfileName($config, $profile);
 
-        // first load default profile from current config, but only if custom profile requested
-        if ('default' !== $profile && isset($config['default'])) {
-            $configs[] = $config['default'];
+        // first recursively load profiles from imports
+        if (isset($config['imports']) && is_array($config['imports'])) {
+            [$defaultConfigs, $profileConfigs] = $this->loadImports($basePath, $config['imports'], $profile);
         }
 
-        // then recursively load profiles from imports
-        if (isset($config['imports']) && is_array($config['imports'])) {
-            $configs = array_merge($configs, $this->loadImports($basePath, $config['imports'], $profile));
+        // then load default profile from current config, but only if custom profile requested
+        if ('default' !== $profile && isset($config['default'])) {
+            $defaultConfigs[] = $config['default'];
         }
 
         // then load specific profile from current config
         if (isset($config[$profile])) {
-            $configs[] = $config[$profile];
+            $profileConfigs[] = $config[$profile];
             $this->profileFound = true;
         }
 
@@ -251,7 +263,7 @@ final class ConfigurationLoader
             ));
         }
 
-        return $configs;
+        return [$defaultConfigs, $profileConfigs];
     }
 
     /**
@@ -268,23 +280,28 @@ final class ConfigurationLoader
 
     /**
      * Loads all provided imports.
+     *
+     * @return array{list<mixed>, list<mixed>} The `default` profile configs and the requested profile configs
      */
     private function loadImports(string $basePath, array $paths, string $profile): array
     {
-        $configs = [];
+        $defaultConfigs = [];
+        $profileConfigs = [];
         foreach ($paths as $path) {
-            foreach ($this->parseImport($basePath, $path, $profile) as $importConfig) {
-                $configs[] = $importConfig;
-            }
+            [$importDefaultConfigs, $importProfileConfigs] = $this->parseImport($basePath, $path, $profile);
+            $defaultConfigs = array_merge($defaultConfigs, $importDefaultConfigs);
+            $profileConfigs = array_merge($profileConfigs, $importProfileConfigs);
         }
 
-        return $configs;
+        return [$defaultConfigs, $profileConfigs];
     }
 
     /**
      * Parses import.
      *
      * @param string $path
+     *
+     * @return array{list<mixed>, list<mixed>} The `default` profile configs and the requested profile configs
      *
      * @throws ConfigurationLoadingException If import file not found
      */
