@@ -57,3 +57,37 @@ Feature: Config inheritance
         ⚠ Loading YAML configuration files is deprecated and will be removed in Behat 4.0. Please convert "%%WORKING_DIR%%behat.dist.yaml" to a PHP configuration file. You can use the --convert-config option to do this automatically.
           → {BASE_PATH}src/Behat/Testwork/ServiceContainer/Configuration/ConfigurationLoader.php:XX
       """
+
+  Scenario: Default profile of the importing config should override the imported default profile
+    When I run "behat --config imports_default.php features/imports_default.feature"
+    Then it should pass with:
+      """
+      Feature:
+
+        Scenario:                                   # features/imports_default.feature:2
+          When this scenario executes               # FeatureContext::thisScenarioExecutes()
+          Then the extension config should contain: # FeatureContext::theExtensionConfigShouldContain()
+            | param1 | val2 |
+            | param2 | val1 |
+
+      1 scenario (1 passed)
+      2 steps (2 passed)
+      """
+    And no deprecations should be reported
+
+  Scenario: Default profile of the importing config should override the imported default profile for custom profiles
+    When I run "behat --config imports_default.php --profile custom_profile features/imports_default.feature"
+    Then it should pass with:
+      """
+      Feature:
+
+        Scenario:                                   # features/imports_default.feature:2
+          When this scenario executes               # FeatureContext::thisScenarioExecutes()
+          Then the extension config should contain: # FeatureContext::theExtensionConfigShouldContain()
+            | param1 | val2 |
+            | param2 | val1 |
+
+      1 scenario (1 passed)
+      2 steps (2 passed)
+      """
+    And no deprecations should be reported
