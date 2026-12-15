@@ -10,6 +10,13 @@ Feature: Path filters
       | --no-colors |         |
       | --format    | pretty  |
 
+  Scenario: Help explains how to pass several paths
+    When I run "behat --help"
+    Then the output should contain:
+      """
+      Pass multiple paths as separate arguments.
+      """
+
   Scenario: First feature file only
     When I run "behat features/a/feature1.feature"
     Then it should pass with:

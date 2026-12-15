@@ -60,7 +60,8 @@ final class ExerciseController implements Controller
             ->addArgument(
                 'paths',
                 InputArgument::OPTIONAL | InputArgument::IS_ARRAY,
-                'Optional path(s) to execute. Could be:' . PHP_EOL . $locatorsExamples,
+                'Optional paths to run. Pass multiple paths as separate arguments.'
+                . PHP_EOL . 'Examples:' . PHP_EOL . $locatorsExamples,
             )
             ->addOption(
                 '--dry-run',
