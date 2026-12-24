@@ -56,13 +56,10 @@ final class ContextEnvironmentReader implements EnvironmentReader
 
         $callees = [];
         foreach ($environment->getContextClasses() as $contextClass) {
-            $callees = array_merge(
-                $callees,
-                $this->readContextCallees($environment, $contextClass)
-            );
+            $callees[] = $this->readContextCallees($environment, $contextClass);
         }
 
-        return $callees;
+        return array_merge(...$callees);
     }
 
     /**
