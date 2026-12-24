@@ -42,6 +42,18 @@ use ReflectionUnionType;
 final class RepositorySearchEngine implements SearchEngine
 {
     /**
+     * @var list<Definition>
+     */
+    private array $searchedDefinitions = [];
+
+    /**
+     * Definitions matching each step text already searched in $searchedDefinitions.
+     *
+     * @var array<string, array<string, array<string, list<Definition>>>> by suite name, language and step text
+     */
+    private array $matchingDefinitions = [];
+
+    /**
      * Initializes search engine.
      */
     public function __construct(
@@ -60,7 +72,6 @@ final class RepositorySearchEngine implements SearchEngine
         FeatureNode $feature,
         StepNode $step,
     ): ?SearchResult {
-        $suite = $environment->getSuite();
         $language = $feature->getLanguage();
         $stepText = $step->getText();
         $multi = $step->getArguments();
@@ -69,8 +80,7 @@ final class RepositorySearchEngine implements SearchEngine
         $definitions = [];
         $result = null;
 
-        foreach ($this->repository->getEnvironmentDefinitions($environment) as $definition) {
-            $definition = $this->translator->translateDefinition($suite, $definition, $language);
+        foreach ($this->findMatchingDefinitions($environment, $language, $stepText) as $definition) {
             $newResult = $this->match($definition, $stepLocation, $stepText, $multi);
             if (!$newResult instanceof SearchResult) {
                 continue;
@@ -88,6 +98,33 @@ final class RepositorySearchEngine implements SearchEngine
         }
 
         return $result;
+    }
+
+    /**
+     * Finds every definition matching a step text, so that ambiguous steps can still be detected.
+     *
+     * The same step texts are usually repeated many times in a run, so the result is remembered for as long as the
+     * environments provide the same definitions.
+     *
+     * @return list<Definition>
+     */
+    private function findMatchingDefinitions(Environment $environment, string $language, string $stepText): array
+    {
+        $suite = $environment->getSuite();
+        $definitions = $this->repository->getEnvironmentDefinitions($environment);
+
+        if ($definitions !== $this->searchedDefinitions) {
+            $this->searchedDefinitions = $definitions;
+            $this->matchingDefinitions = [];
+        }
+
+        return $this->matchingDefinitions[$suite->getName()][$language][$stepText] ??= array_values(array_filter(
+            array_map(
+                fn (Definition $definition): Definition => $this->translator->translateDefinition($suite, $definition, $language),
+                $definitions,
+            ),
+            fn (Definition $definition): bool => $this->patternTransformer->matchPattern($definition->getPattern(), $stepText) !== false,
+        ));
     }
 
     /**
